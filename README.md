@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/49509ab41a40fcf011b8f1301d55f7dab34390f6a1c43970039f7faf4f56eaaf"><img src="https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal" /></a>
+  <a href="https://www.virustotal.com/gui/file/1b873568e8269abcf18a9572f33df9acca205631f0088943e2bc7e4acebbdf31?nocache=1"><img src="https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal" /></a>
 </p>
 
 > [!CAUTION]
