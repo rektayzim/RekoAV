@@ -1,4 +1,4 @@
-<img width="1792" height="665" alt="image" src="https://github.com/user-attachments/assets/a3451af6-72e5-4a12-8396-1cf728f32ac0" /><div align="center">
+
 
 <img src="rekoav_figma_transparent.png" width="88" alt="RekoAV Logo" />
 
