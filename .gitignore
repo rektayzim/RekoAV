@@ -1,0 +1,12 @@
+# Rust build artifacts
+rust/target/
+
+# Bundled ClamAV binaries, DLLs and large CVD signature databases (distributed via GitHub Releases)
+engine/
+app/
+dist/
+*.lnk
+*.cvd
+*.cld
+*.kqv
+*.key
