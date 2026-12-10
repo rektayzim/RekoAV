@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/406e786552383c167e10fa35e3326d175c175f4af30c209d153ce1ee30182f4b"><img src="https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal" /></a>
+  <a href="https://www.virustotal.com/gui/file/49509ab41a40fcf011b8f1301d55f7dab34390f6a1c43970039f7faf4f56eaaf"><img src="https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal" /></a>
 </p>
 
 ---
@@ -52,6 +52,7 @@ Grab the latest build from the [Releases](https://github.com/rektayzim/RekoAV/re
 ## Good to know
 
 - **Windows SmartScreen:** Since this is an independent open-source project without a paid EV code-signing certificate, SmartScreen may warn you on first launch. Check `SHA256SUMS.txt` if you want to be sure, then click **More info → Run anyway**.
+- **VirusTotal (1/63 false positive):** One minor engine (`Huorong`) currently flags the installer because it is unsigned and bundles the ~107 MB ClamAV signature database inside the setup overlay. All major engines (Microsoft, Kaspersky, Bitdefender, ESET, Malwarebytes, etc.) report it clean. You can also inspect the source code and build it yourself.
 - **Windows Defender:** Microsoft only lets commercial MVI partners register in Windows Security Center and auto-disable Defender. RekoAV Lite runs fine alongside Defender, or you can turn off Defender's real-time protection manually in Windows Security if you prefer.
 
 ## Building from source (developers only)
