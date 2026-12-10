@@ -1,28 +1,30 @@
+<p align="center">
+  <img src="rekoav_figma_transparent.png" width="88" alt="RekoAV Logo" />
+</p>
 
+<h1 align="center">RekoAV Lite</h1>
 
-<img src="rekoav_figma_transparent.png" width="88" alt="RekoAV Logo" />
+<p align="center">Lightweight Windows antivirus written in Rust.</p>
 
-# RekoAV Lite
+<p align="center">
+  <a href="https://github.com/rektayzim/RekoAV/releases/latest"><img src="https://img.shields.io/github/v/release/rektayzim/RekoAV?style=flat-square&color=00B894&label=release" alt="Release" /></a>
+  <a href="https://github.com/rektayzim/RekoAV/releases"><img src="https://img.shields.io/github/downloads/rektayzim/RekoAV/total?style=flat-square&color=1E293B" alt="Downloads" /></a>
+  <a href="https://github.com/rektayzim/RekoAV/releases/latest"><img src="https://img.shields.io/badge/platform-Windows%20x64-1E293B?style=flat-square" alt="Platform" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/built%20with-Rust-1E293B?style=flat-square&logo=rust&logoColor=white" alt="Rust" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rektayzim/RekoAV?style=flat-square&color=1E293B" alt="License" /></a>
+</p>
 
-Lightweight Windows antivirus written in Rust.
+<p align="center">
+  <a href="https://github.com/rektayzim/RekoAV/releases/latest"><img src="https://img.shields.io/badge/Download_Installer_(.exe)-00B894?style=for-the-badge&logo=windows&logoColor=white" alt="Download Installer" /></a>
+  &nbsp;
+  <a href="https://github.com/rektayzim/RekoAV/releases/latest"><img src="https://img.shields.io/badge/Portable_(.zip)-1E293B?style=for-the-badge&logo=files&logoColor=white" alt="Download Portable" /></a>
+  &nbsp;
+  <a href="https://github.com/rektayzim/RekoAV/issues"><img src="https://img.shields.io/badge/Report_a_Bug-334155?style=for-the-badge&logo=github&logoColor=white" alt="Report a Bug" /></a>
+</p>
 
-[![Release](https://img.shields.io/github/v/release/rektayzim/RekoAV?style=flat-square&color=00B894&label=release)](https://github.com/rektayzim/RekoAV/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/rektayzim/RekoAV/total?style=flat-square&color=1E293B)](https://github.com/rektayzim/RekoAV/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-1E293B?style=flat-square)](https://github.com/rektayzim/RekoAV/releases/latest)
-[![Rust](https://img.shields.io/badge/built%20with-Rust-1E293B?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![License](https://img.shields.io/github/license/rektayzim/RekoAV?style=flat-square&color=1E293B)](LICENSE)
-
-<br />
-
-[![Download Installer](https://img.shields.io/badge/Download_Installer_(.exe)-00B894?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/rektayzim/RekoAV/releases/latest)
-&nbsp;
-[![Download Portable](https://img.shields.io/badge/Portable_(.zip)-1E293B?style=for-the-badge&logo=files&logoColor=white)](https://github.com/rektayzim/RekoAV/releases/latest)
-&nbsp;
-[![Report Issue](https://img.shields.io/badge/Report_a_Bug-334155?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rektayzim/RekoAV/issues)
-
-[![VirusTotal](https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/406e786552383c167e10fa35e3326d175c175f4af30c209d153ce1ee30182f4b)
-
-</div>
+<p align="center">
+  <a href="https://www.virustotal.com/gui/file/406e786552383c167e10fa35e3326d175c175f4af30c209d153ce1ee30182f4b"><img src="https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal" /></a>
+</p>
 
 ---
 
@@ -52,9 +54,9 @@ Grab the latest build from the [Releases](https://github.com/rektayzim/RekoAV/re
 - **Windows SmartScreen:** Since this is an independent open-source project without a paid EV code-signing certificate, SmartScreen may warn you on first launch. Check `SHA256SUMS.txt` if you want to be sure, then click **More info → Run anyway**.
 - **Windows Defender:** Microsoft only lets commercial MVI partners register in Windows Security Center and auto-disable Defender. RekoAV Lite runs fine alongside Defender, or you can turn off Defender's real-time protection manually in Windows Security if you prefer.
 
-## Building from source
+## Building from source (developers only)
 
-You need Rust (`x86_64-pc-windows-gnu` or MSVC) and MinGW `windres` (for the app icon resource).
+Regular users don't need Rust — just grab the installer or portable ZIP above. If you want to compile it yourself, you need Rust (`x86_64-pc-windows-gnu` or MSVC) and MinGW `windres` (for the app icon resource).
 
 ```powershell
 cd rust
