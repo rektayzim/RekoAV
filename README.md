@@ -20,11 +20,13 @@ Lightweight Windows antivirus written in Rust.
 &nbsp;
 [![Report Issue](https://img.shields.io/badge/Report_a_Bug-334155?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rektayzim/RekoAV/issues)
 
+[![VirusTotal](https://img.shields.io/badge/VirusTotal_Scan_Report-394EFF?style=for-the-badge&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/406e786552383c167e10fa35e3326d175c175f4af30c209d153ce1ee30182f4b)
+
 </div>
 
 ---
 
-RekoAV Lite is a lightweight Windows antivirus written in Rust. I built it as a fast, low-overhead scanner and real-time guard that doesn't feel bloated or get in the way.
+RekoAV Lite is a lightweight Windows antivirus written in Rust. This is my first project, and I built it with help from Google Antigravity as a fast, low-overhead scanner and real-time guard that doesn't feel bloated or get in the way.
 
 ## What it does
 
