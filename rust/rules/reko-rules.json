@@ -1,0 +1,223 @@
+{
+  "version": "2026.12.09-rs",
+  "rules": [
+    {
+      "id": "RAV-TEST-EICAR",
+      "name": "EICAR-Test-File (RekoAV)",
+      "category": "Test-File",
+      "severity": "High",
+      "description": "Standart EICAR antivirüs test dosyası imzası.",
+      "maxSizeBytes": 4096,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "string", "value": "X5O!P%@AP[4\\PZX54(P^)7CC)7}$", "ignoreCase": false },
+        { "type": "string", "value": "EICAR-STANDARD-ANTIVIRUS-TEST-FILE", "ignoreCase": false }
+      ]
+    },
+    {
+      "id": "RAV-RANSOM-SHADOW",
+      "name": "Ransomware.Win32.ShadowCopyWiper",
+      "category": "Ransomware",
+      "severity": "Critical",
+      "description": "Windows gölge kopyalarını ve kurtarma ayarlarını silmeye çalışan fidye yazılımı kalıbı.",
+      "extensions": [".bat", ".cmd", ".ps1", ".vbs", ".js", ".hta", ".exe", ".dll", ".scr", ".py"],
+      "maxSizeBytes": 10485760,
+      "matchMode": "atLeast",
+      "minMatches": 2,
+      "patterns": [
+        { "type": "regex", "value": "(?i)vssadmin(\\.exe)?\\s+delete\\s+shadows" },
+        { "type": "regex", "value": "(?i)wmic(\\.exe)?\\s+shadowcopy\\s+delete" },
+        { "type": "regex", "value": "(?i)bcdedit(\\.exe)?\\s+/set\\s+\\{default\\}\\s+(recoveryenabled\\s+no|bootstatuspolicy\\s+ignoreallfailures)" },
+        { "type": "regex", "value": "(?i)wbadmin\\s+delete\\s+(catalog|systemstatebackup)" },
+        { "type": "regex", "value": "(?i)Get-WmiObject\\s+Win32_ShadowCopy.*Delete" }
+      ]
+    },
+    {
+      "id": "RAV-PS-CRADLE",
+      "name": "Trojan.PowerShell.DownloadCradle",
+      "category": "Trojan",
+      "severity": "High",
+      "description": "Uzaktan kod indirip bellekte çalıştıran PowerShell zararlı yükleyici.",
+      "extensions": [".ps1", ".bat", ".cmd", ".vbs", ".hta", ".lnk", ".js", ".txt"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(Invoke-Expression|\\bIEX\\b|Invoke-Command|\\&\\s*\\(\\[scriptblock\\]::Create)" },
+        { "type": "regex", "value": "(?i)(Net\\.WebClient|DownloadString|DownloadData|Invoke-WebRequest|Invoke-RestMethod|\\biwr\\b|\\bcurl\\b)\\s*.*https?://" }
+      ]
+    },
+    {
+      "id": "RAV-PS-AMSI-BYPASS",
+      "name": "Exploit.PowerShell.AmsiBypass",
+      "category": "Exploit",
+      "severity": "Critical",
+      "description": "AMSI veya Windows Defender korumasını devre dışı bırakmaya çalışan betik.",
+      "extensions": [".ps1", ".bat", ".cmd", ".vbs", ".cs", ".hta"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "any",
+      "patterns": [
+        { "type": "regex", "value": "(?i)AmsiUtils.*amsiInitFailed" },
+        { "type": "regex", "value": "(?i)AmsiScanBuffer.*VirtualProtect" },
+        { "type": "regex", "value": "(?i)Set-MpPreference\\s+.*-DisableRealtimeMonitoring\\s+(\\$true|1)" },
+        { "type": "regex", "value": "(?i)Add-MpPreference\\s+.*-ExclusionPath\\s+['\"]?(C:\\\\|\\$env:|%)" },
+        { "type": "regex", "value": "(?i)reg\\s+add\\s+.*Windows Defender\\\\Real-Time Protection.*DisableRealtimeMonitoring" }
+      ]
+    },
+    {
+      "id": "RAV-STEALER-BROWSER",
+      "name": "Spyware.InfoStealer.CredentialHarvester",
+      "category": "Spyware",
+      "severity": "Critical",
+      "description": "Tarayıcı parolaları, çerezler veya Discord belirteçlerini çalıp dışarı aktaran veri hırsızı.",
+      "extensions": [".py", ".js", ".ps1", ".vbs", ".bat", ".exe", ".dll", ".hta"],
+      "maxSizeBytes": 15728640,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(User Data\\\\Default\\\\Login Data|Local State|Local Storage\\\\leveldb|cookies\\.sqlite|logins\\.json)" },
+        { "type": "regex", "value": "(?i)(discord(app)?\\.com/api/webhooks/|api\\.telegram\\.org/bot|CryptUnprotectData|win32crypt|AES\\.MODE_GCM)" }
+      ]
+    },
+    {
+      "id": "RAV-REVSHELL-SCRIPT",
+      "name": "Backdoor.Generic.ReverseShell",
+      "category": "Backdoor",
+      "severity": "Critical",
+      "description": "Uzaktan saldırgana komut satırı erişimi açan ters bağlantı (reverse shell) arka kapısı.",
+      "extensions": [".ps1", ".py", ".bat", ".cmd", ".vbs", ".js", ".hta", ".sh"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "any",
+      "patterns": [
+        { "type": "regex", "value": "(?is)Net\\.Sockets\\.TCPClient.*GetStream\\(\\).*(Invoke-Expression|\\biex\\b|cmd\\.exe)" },
+        { "type": "regex", "value": "(?is)socket\\.socket\\(.*connect\\(.*subprocess\\.(Popen|call|run).*(cmd\\.exe|/bin/sh|/bin/bash)" },
+        { "type": "regex", "value": "(?is)os\\.dup2\\(s\\.fileno\\(\\),\\s*0\\).*os\\.dup2\\(s\\.fileno\\(\\),\\s*1\\)" }
+      ]
+    },
+    {
+      "id": "RAV-CREDDUMP-MIMIKATZ",
+      "name": "HackTool.Win32.CredentialDumper",
+      "category": "Spyware",
+      "severity": "Critical",
+      "description": "LSASS bellek veya SAM kimlik bilgisi döküm aracı imzası.",
+      "extensions": [".exe", ".dll", ".ps1", ".bat", ".py", ".txt"],
+      "maxSizeBytes": 15728640,
+      "matchMode": "atLeast",
+      "minMatches": 2,
+      "patterns": [
+        { "type": "string", "value": "sekurlsa::logonpasswords", "ignoreCase": true },
+        { "type": "string", "value": "lsadump::sam", "ignoreCase": true },
+        { "type": "string", "value": "privilege::debug", "ignoreCase": true },
+        { "type": "string", "value": "Invoke-Mimikatz", "ignoreCase": true },
+        { "type": "string", "value": "comsvcs.dll, MiniDump", "ignoreCase": true }
+      ]
+    },
+    {
+      "id": "RAV-LOLBIN-DROPPER",
+      "name": "Trojan-Dropper.Win32.LolbinLauncher",
+      "category": "Trojan",
+      "severity": "High",
+      "description": "Windows yerleşik araçlarını (mshta, certutil, regsvr32, bitsadmin) zararlı indirmek için kötüye kullanan betik.",
+      "extensions": [".bat", ".cmd", ".vbs", ".js", ".hta", ".lnk", ".ps1"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "any",
+      "patterns": [
+        { "type": "regex", "value": "(?i)certutil(\\.exe)?\\s+.*-urlcache\\s+.*-f\\s+https?://" },
+        { "type": "regex", "value": "(?i)mshta(\\.exe)?\\s+(https?://|vbscript:|javascript:)" },
+        { "type": "regex", "value": "(?i)regsvr32(\\.exe)?\\s+.*(/i:|/u\\s+/n\\s+/i:)https?://" },
+        { "type": "regex", "value": "(?i)bitsadmin(\\.exe)?\\s+/transfer\\s+.*https?://.*\\.(exe|dll|bat|ps1|vbs)" }
+      ]
+    },
+    {
+      "id": "RAV-CRYPTO-CLIPPER",
+      "name": "Trojan.Win32.ClipboardHijacker",
+      "category": "Trojan",
+      "severity": "High",
+      "description": "Panodaki kripto cüzdan adreslerini saldırganın adresiyle değiştiren yazılım.",
+      "extensions": [".py", ".js", ".ps1", ".vbs", ".exe", ".dll", ".cs"],
+      "maxSizeBytes": 10485760,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(GetClipboardData|SetClipboardData|pyperclip|Get-Clipboard|Set-Clipboard|Clipboard\\.SetText)" },
+        { "type": "regex", "value": "(\\^(bc1|1|3)\\[|0x\\[a-fA-F0-9\\]\\{40\\}|T\\[A-Za-z1-9\\]\\{33\\})" }
+      ]
+    },
+    {
+      "id": "RAV-MINER-CONFIG",
+      "name": "RiskTool.CoinMiner.StratumConfig",
+      "category": "PUA",
+      "severity": "Medium",
+      "description": "İzinsiz kripto para madenciliği havuz yapılandırması.",
+      "extensions": [".json", ".bat", ".cmd", ".ps1", ".vbs", ".ini", ".cfg", ".txt"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)stratum\\+(tcp|ssl)://" },
+        { "type": "regex", "value": "(?i)(xmrig|randomx|cryptonight|moneroocean|supportxmr|nanopool|2miners|ethermine)" }
+      ]
+    },
+    {
+      "id": "RAV-VBS-DROPPER",
+      "name": "Trojan-Dropper.VBS.WebExec",
+      "category": "Trojan",
+      "severity": "High",
+      "description": "HTTP üzerinden dosya indirip gizli olarak çalıştıran VBS/JS zararlısı.",
+      "extensions": [".vbs", ".vbe", ".js", ".jse", ".wsf", ".hta"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(MSXML2\\.(XMLHTTP|ServerXMLHTTP)|WinHttp\\.WinHttpRequest)" },
+        { "type": "regex", "value": "(?i)(ADODB\\.Stream|SaveToFile)" },
+        { "type": "regex", "value": "(?i)(WScript\\.Shell|Shell\\.Application).*(Run|Exec|ShellExecute)" }
+      ]
+    },
+    {
+      "id": "RAV-KEYLOGGER-SCRIPT",
+      "name": "Spyware.Generic.Keylogger",
+      "category": "Spyware",
+      "severity": "High",
+      "description": "Klavye vuruşlarını gizlice kaydedip dışarı gönderen betik.",
+      "extensions": [".py", ".ps1", ".js", ".vbs", ".cs"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(pynput\\.keyboard|GetAsyncKeyState|SetWindowsHookEx|keyboard\\.on_press)" },
+        { "type": "regex", "value": "(?i)(smtplib|discord(app)?\\.com/api/webhooks|api\\.telegram\\.org/bot|requests\\.post|WebClient)" }
+      ]
+    },
+    {
+      "id": "RAV-RANSOM-ENCRYPTOR-SCRIPT",
+      "name": "Ransomware.Script.FileEncryptor",
+      "category": "Ransomware",
+      "severity": "Critical",
+      "description": "Kullanıcı dosyalarını toplu şifreleyip fidye notu bırakmaya çalışan betik.",
+      "extensions": [".py", ".ps1", ".js", ".vbs", ".bat", ".cs"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(Fernet|AES\\.new|RijndaelManaged|Aes\\.Create|CryptoStream)" },
+        { "type": "regex", "value": "(?i)(os\\.walk|Get-ChildItem\\s+.*-Recurse|Directory\\.EnumerateFiles)" },
+        { "type": "regex", "value": "(?i)(\\.locked|\\.encrypted|\\.enc|README_DECRYPT|HOW_TO_DECRYPT|YOUR FILES HAVE BEEN ENCRYPTED|bitcoin|ransom)" }
+      ]
+    },
+    {
+      "id": "RAV-PERSIST-HIDDEN",
+      "name": "Trojan.Win32.HiddenPersistence",
+      "category": "Trojan",
+      "severity": "High",
+      "description": "Gizli zamanlanmış görev veya kayıt defteri kalıcılığı kuran şüpheli yükleyici.",
+      "extensions": [".bat", ".cmd", ".ps1", ".vbs", ".js", ".hta"],
+      "maxSizeBytes": 2097152,
+      "matchMode": "all",
+      "patterns": [
+        { "type": "regex", "value": "(?i)(schtasks\\s+/create|HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run|HKLM\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run)" },
+        { "type": "regex", "value": "(?i)(-WindowStyle\\s+Hidden|-w\\s+hidden|-ep\\s+bypass|-ExecutionPolicy\\s+Bypass|vbHide|AppData\\\\Roaming|\\\\Temp\\\\)" }
+      ]
+    }
+  ],
+  "badHashes": {
+    "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": {
+      "name": "EICAR-Test-File (SHA256)",
+      "category": "Test-File",
+      "severity": "High"
+    }
+  }
+}
