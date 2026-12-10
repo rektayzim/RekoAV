@@ -27,9 +27,7 @@
 </p>
 
 > [!CAUTION]
-> $\color{#ef4444}{\underline{\textbf{VirusTotal (1/63 False Positive)}}}$
->
-> One minor engine (`Huorong`) currently flags the installer because it is unsigned and bundles the ~107 MB ClamAV signature database inside the setup overlay. All major engines (Microsoft, Kaspersky, Bitdefender, ESET, Malwarebytes, etc.) report it clean. You can also inspect the source code and build it yourself.
+> **VirusTotal (1/63 false positive):** One minor engine (`Huorong`) currently flags the installer because it is unsigned and bundles the ~107 MB ClamAV signature database inside the setup overlay. All major engines (Microsoft, Kaspersky, Bitdefender, ESET, Malwarebytes, etc.) report it clean. You can also inspect the source code and build it yourself.
 
 ---
 
