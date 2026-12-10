@@ -1,3 +1,4 @@
+
 <p align="center">
   <img src="rekoav_figma_transparent.png" width="88" alt="RekoAV Logo" />
 </p>
@@ -76,3 +77,5 @@ ISCC.exe installer\RekoAV.iss
 ## License
 
 The RekoAV Lite source code is released under the license in [LICENSE](LICENSE). Release binaries include the Cisco Talos ClamAV engine (`clamd`, `freshclam`, `libclamav`), which is licensed under GPL-2.0 (see `engine/clamav/COPYING.txt`).
+
+ 
